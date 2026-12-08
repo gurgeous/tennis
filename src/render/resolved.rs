@@ -23,6 +23,7 @@ pub struct Resolved {
   pub digits: usize,
   pub footer: Option<String>,
   pub row_numbers: bool,
+  pub sigs: Option<usize>,
   pub termbg: Option<RgbColor>,
   pub theme: ResolvedTheme,
   pub title: Option<String>,

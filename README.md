@@ -78,6 +78,7 @@ Other options:
       --color <color>     Turn color off and on (on|off|auto)
   -d, --delimiter <char>  Set CSV delim (can be any char or "tab")
       --digits <int>      Digits after decimal for float columns
+      --sigs <int>        Significant figures for float columns
       --scale <headers>   Add red-to-green color scale
       --rscale <headers>  Like --scale, but green-to-red
       --skip <int>        Skip first N lines, e.g. metadata above the header
@@ -140,6 +141,10 @@ We love CSV tools and use them all the time! Here are a few that we rely on:
 - [visidata](https://www.visidata.org) - the best for poking around large files, it does everything
 
 ### Changelog
+
+#### 0.8.2 (unreleased)
+
+- add --sigs for significant figures #94 (@markart25)
 
 #### 0.8.1 (Nov '26)
 

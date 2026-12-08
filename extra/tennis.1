@@ -182,6 +182,13 @@ Set the number of digits after the decimal for float columns.\& Valid values
 \fB1\fR through \fB6\fR, the default is \fB3\fR.\&
 .PP
 .RE
+\fB--sigs\fR <int>
+.RS 4
+Set the number of significant figures for float columns, as an
+alternative to \fB--digits\fR.\& Small values keep their leading digits, but
+whole-number digits are never rounded away.\& Valid values \fB1\fR through \fB6\fR.\&
+.PP
+.RE
 \fB--scale\fR <headers>
 .RS 4
 Add a red-to-green color scale to these columns.\& This is similar to

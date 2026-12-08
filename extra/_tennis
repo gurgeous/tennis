@@ -30,6 +30,7 @@ _tennis() {
     '-d[Set CSV delim (can be any char or "tab")]:char:(, \; \| tab)' \
     '--delimiter[Set CSV delim (can be any char or "tab")]:char:(, \; \| tab)' \
     '--digits[Digits after decimal for float columns]:int:(1 2 3 4 5 6)' \
+    '--sigs[Significant figures for float columns]:int:(1 2 3 4 5 6)' \
     '--scale[Add red-to-green color scale]:headers:' \
     '--rscale[Like --scale, but green-to-red]:headers:' \
     '--skip[Skip first N lines, e.g. metadata above the header]:int:' \

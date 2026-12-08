@@ -24,7 +24,7 @@ pub fn render(input: &Grid, args: &Args) -> Result<String> {
   let numerics = numerics_rows(input, args);
   if numerics[0].len() > 1 {
     out.push('\n');
-    let args = Args { digits: Some(NUMERICS_DIGITS as _), ..args.clone() };
+    let args = Args { digits: Some(NUMERICS_DIGITS as _), sigs: None, ..args.clone() };
     out.push_str(&render_table(numerics_grid(numerics), "numerics", &args));
   }
   Ok(out)
@@ -48,6 +48,7 @@ fn render_sample(input: &Grid, args: &Args) -> Result<String> {
     digits: args.digits.unwrap_or(3) as usize,
     footer,
     row_numbers: args.row_numbers,
+    sigs: args.sigs.map(|sigs| sigs as usize),
     theme: args.theme,
     title: Some(title),
     vanilla: args.vanilla,
@@ -74,6 +75,7 @@ fn render_table(grid: Grid, title: &str, args: &Args) -> String {
     border: args.border.unwrap_or_default(),
     color: args.color,
     digits: args.digits.unwrap_or(3) as usize,
+    sigs: args.sigs.map(|sigs| sigs as usize),
     theme: args.theme,
     title: Some(title.to_owned()),
     vanilla: false, // our stats, not user data

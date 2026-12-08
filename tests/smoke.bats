@@ -520,6 +520,19 @@ EOF
   [[ "$output" != *"score"* ]]
 }
 
+@test "--sigs" {
+  run bash -lc "printf 'n\n0.000123456\n0.0456789\n12.3456\n123.456\n' | '$BIN' --color=off --width 80 --sigs 3"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"│ 0.000123 │"* ]]
+  [[ "$output" == *"│   0.0457 │"* ]]
+  [[ "$output" == *"│     12.3 │"* ]]
+  [[ "$output" == *"│      123 │"* ]]
+
+  run "$BIN" --digits 2 --sigs 3 "$ROOT/tests/test.csv"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"cannot be used with"* ]]
+}
+
 @test "--sort" {
   run_ok --color=off --width 80 --sort 1 --head 2 "$ROOT/tests/test.json"
   [[ "$output" == *"alice"* ]]
