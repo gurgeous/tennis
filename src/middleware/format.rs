@@ -59,12 +59,12 @@ fn format_cell(ctx: &mut Context<'_>, r: usize, c: usize) -> Option<String> {
 // Decimals that keep `sigs` significant figures, without rounding away whole
 // digits: 0.0456789 -> 0.0457, but 123456.7 -> 123,457 (sigs = 3).
 fn sig_digits(value: f64, sigs: usize) -> usize {
-  if value == 0.0 {
-    return sigs - 1;
-  }
-  // power of ten of the leading digit, e.g. 12.3 -> 1, 0.0456 -> -2
-  let exponent = value.abs().log10().floor() as isize;
-  (sigs as isize - 1 - exponent).max(0) as usize
+  // power of ten of the leading digit after rounding, e.g. 12.3 -> 1, 0.0456 -> -2,
+  // 9.996 -> 1 (rounds to 10.0)
+  let rounded = format!("{value:.*e}", sigs - 1);
+  let exponent: isize = rounded.split_once('e').and_then(|(_, e)| e.parse().ok()).unwrap_or(0);
+  // cap decimals so tiny values like 1e-300 don't make huge cells
+  (sigs as isize - 1 - exponent).clamp(0, 12) as usize
 }
 
 #[cfg(test)]
