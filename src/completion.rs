@@ -160,7 +160,7 @@ fn values_for(opt: &OptionSpec) -> Option<Vec<String>> {
 
   match opt.value_key.as_str() {
     "--delimiter" => Some(vec![",", ";", "|", "tab"].into_iter().map(str::to_owned).collect()),
-    "--digits" => Some((1..=6).map(|n| n.to_string()).collect()),
+    "--digits" | "--sigs" => Some((1..=6).map(|n| n.to_string()).collect()),
     "--width" => Some(["auto", "min", "max"].into_iter().map(str::to_owned).collect()),
     _ => None,
   }

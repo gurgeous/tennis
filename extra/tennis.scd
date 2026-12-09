@@ -129,6 +129,11 @@ $ tennis diamonds.csv
 	Set the number of digits after the decimal for float columns. Valid values
 	*1* through *6*, the default is *3*.
 
+*--sigs* <int>
+	Set the number of significant figures for float columns, as an
+	alternative to *--digits*. Small values keep their leading digits, but
+	whole-number digits are never rounded away. Valid values *1* through *6*.
+
 *--scale* <headers>
 	Add a red-to-green color scale to these columns. This is similar to
 	"conditional formatting" in Google Sheets.

@@ -126,6 +126,7 @@ impl Main {
       color: self.args.color,
       digits: self.args.digits.unwrap_or(3) as usize,
       row_numbers: self.args.row_numbers,
+      sigs: self.args.sigs.map(|sigs| sigs as usize),
       theme: self.args.theme,
       title: self.args.title.clone(),
       vanilla: self.args.vanilla,

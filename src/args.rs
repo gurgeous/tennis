@@ -262,6 +262,10 @@ pub struct Args {
   #[arg(help_heading=OTHER, long, value_name="int", value_parser=value_parser!(u32).range(1..=6))]
   pub digits: Option<u32>,
 
+  /// Significant figures for float columns
+  #[arg(help_heading=OTHER, long, value_name="int", value_parser=value_parser!(u32).range(1..=6), conflicts_with="digits")]
+  pub sigs: Option<u32>,
+
   /// Add red-to-green color scale
   #[arg(help_heading=OTHER, long, value_name="headers", value_delimiter=',')]
   pub scale: Vec<String>,
@@ -441,6 +445,7 @@ mod tests {
   #[test]
   fn test_parse_option_cases() {
     assert_eq!(Some(b';'), parse(&["--delimiter", ";", "-"]).unwrap().delimiter);
+    assert_eq!(Some(3), parse(&["--sigs", "3", "-"]).unwrap().sigs);
     assert_eq!(Some(b' '), parse(&["--delimiter", " ", "-"]).unwrap().delimiter);
     assert_eq!(Some(b'\t'), parse(&["--delimiter", "tab", "-"]).unwrap().delimiter);
     assert_eq!(Some(b'\t'), parse(&["--delimiter", "\\t", "-"]).unwrap().delimiter);
@@ -489,6 +494,9 @@ mod tests {
       parse(&["--delimiter", ";;"]).unwrap_err()
     );
     assert!(parse(&["--digits", "0"]).is_err());
+    assert!(parse(&["--sigs", "0"]).is_err());
+    assert!(parse(&["--sigs", "7"]).is_err());
+    assert!(parse(&["--digits", "2", "--sigs", "3"]).is_err());
     assert!(parse(&["--head", "1", "--tail", "1"]).is_err());
     assert!(parse(&["--head", "0"]).is_err());
     assert!(parse(&["--width", "bogus"]).is_err());
