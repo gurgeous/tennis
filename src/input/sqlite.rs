@@ -23,7 +23,8 @@ pub fn load(path: &Path, selected_table: Option<&str>) -> Result<Grid> {
 
 /// List user tables, excluding sqlite internals.
 pub fn list_tables(path: &Path) -> Result<Vec<String>> {
-  let sql = "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name;";
+  let sql =
+    "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite!_%' ESCAPE '!' ORDER BY name;";
   let stdout = run(path, &["-batch", "-noheader"], sql)?;
   let text = String::from_utf8_lossy(&stdout);
   Ok(text.lines().map(str::trim).filter(|line| !line.is_empty()).map(ToOwned::to_owned).collect())
@@ -42,7 +43,7 @@ fn choose_table(path: &Path, tables: &[String], selected_table: Option<&str>) ->
       .ok_or_else(|| Error::SqliteInvalidTable(selected_table.to_owned(), tables.to_vec()));
   }
 
-  let sql = "SELECT name FROM (SELECT sm.name AS name, COALESCE(SUM(ds.pgsize), 0) AS total_size FROM sqlite_master AS sm LEFT JOIN dbstat AS ds ON ds.name = sm.name WHERE sm.type = 'table' AND sm.name NOT LIKE 'sqlite_%' GROUP BY sm.name) ORDER BY total_size DESC, name ASC LIMIT 1;";
+  let sql = "SELECT name FROM (SELECT sm.name AS name, COALESCE(SUM(ds.pgsize), 0) AS total_size FROM sqlite_master AS sm LEFT JOIN dbstat AS ds ON ds.name = sm.name WHERE sm.type = 'table' AND sm.name NOT LIKE 'sqlite!_%' ESCAPE '!' GROUP BY sm.name) ORDER BY total_size DESC, name ASC LIMIT 1;";
   Ok(query_scalar(path, sql).unwrap_or_else(|_| tables[0].clone()))
 }
 

@@ -245,6 +245,17 @@ run_tty() {
   [[ "$output" == *"alice"* ]]
   [[ "$output" == *"cara"* ]]
 
+  # ordinary sqlite-prefixed names are not internal tables
+  db="$BATS_TEST_TMPDIR/sqlite-prefix.db"
+  sqlite3 "$db" "CREATE TABLE sqliteReport (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT); INSERT INTO sqliteReport (name) VALUES ('alice');"
+  run_ok --color=off --width 80 "$db"
+  [[ "$output" == *"alice"* ]]
+  run_ok --color=off --width 80 --table sqliteReport "$db"
+  [[ "$output" == *"alice"* ]]
+  run "$BIN" --color=off --width 80 --table sqlite_sequence "$db"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"tennis: Table 'sqlite_sequence' was not found in that sqlite file."* ]]
+
   # sqlite invalid --table
   run "$BIN" --color=off --width 80 --table missing "$ROOT/tests/sqlite-single.db"
   [ "$status" -eq 1 ]

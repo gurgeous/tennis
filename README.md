@@ -145,6 +145,7 @@ We love CSV tools and use them all the time! Here are a few that we rely on:
 #### 0.8.2 (unreleased)
 
 - add --sigs for significant figures #94 (@markart25)
+- fix valid sqlite-prefixed table names being hidden
 
 #### 0.8.1 (Nov '26)
 
